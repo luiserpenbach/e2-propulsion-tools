@@ -1,0 +1,37 @@
+# IGN-V6 sizing
+
+Sizing of the IGN-V6 swirl torch igniter for E2 (N₂O / ethanol, metering orifices at the torch inlets, ethanol pressure-swirl element, CuCrZr throat disc). Design documentation: IGN-V6 Torch Igniter Design Report and IGN-V6 Injector Sizing (Claude Docs).
+
+| File | Role |
+|------|------|
+| `ign_v6_sizing.ipynb` | The whole sizing in one notebook: E2 ignition power, coupled operating point, feed envelope, trim sets, sensitivities, geometry checks, and a chamber side cut and injector-face spray layout (swirl cone, N₂O streams, meeting point, plugs, wall hit) with optional sliders. |
+| `swirl_element.py` | Ethanol swirl element (Abramovich / Bazarov): dp, cone, film, nozzle tolerance. |
+
+```bash
+pip install numpy scipy pandas matplotlib cantera CoolProp jupyter ipywidgets
+jupyter notebook ign_v6_sizing.ipynb   # change the Inputs cell, run all
+python swirl_element.py
+```
+
+The notebook writes `../results/ign_v6_results.csv` (not in git).
+
+## Configurations (2026-12-09)
+
+| | Main (new E2 heads, Ø7 port) | Low-flow (old E2 heads, Ø5 port) |
+|---|---|---|
+| Metering orifices N₂O / ethanol | Ø0.71 / Ø0.40 | Ø0.50 / Ø0.30 |
+| N₂O holes | 4 × Ø1.0 | 2 × Ø1.0 |
+| Swirl nozzle | Ø1.2 | Ø0.8 |
+| Throat | Ø5.4 | Ø3.9 |
+| Chamber | Ø20 × 60 | Ø16 × 45 |
+| At 95 bar, 15 °C feed | 20.3 bar, 36.3 g/s, O/F 3.22 | 19.3 bar, 18.4 g/s, O/F 2.86 |
+
+## Model
+
+- N₂O metering orifice: Dyer (SPI / HEM blend), Cd 0.8 (range 0.7–0.97 is the largest uncertainty).
+- N₂O holes: HEM, Cd 0.7.
+- Ethanol: incompressible metering orifice (Cd 0.65) in series with the swirl nozzle (dp ∝ flow² / nozzle area², 5 bar at 4 g/s for Ø0.8).
+- Combustion: Cantera equilibrium with NASA species (`nasa_gas.yaml`), liquid N₂O and ethanol enthalpies, c* efficiency 0.85.
+- Torch power: sensible = equilibrium products cooled frozen to 298 K; chemical = LHV of leftover H₂ / CO / CH₄.
+- E2 ignition estimate: energy to bring E2 propellant (O/F 4) to 1000 K; not a validated threshold.
+- Thermal check is a semi-infinite CuCrZr wall for comparing configurations only.
