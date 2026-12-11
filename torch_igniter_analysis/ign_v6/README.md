@@ -4,11 +4,11 @@ Sizing of the IGN-V6 swirl torch igniter for E2 (N₂O / ethanol, metering orifi
 
 | File | Role |
 |------|------|
-| `ign_v6_sizing.ipynb` | The whole sizing in one notebook: E2 ignition power, coupled operating point, feed envelope, trim sets, sensitivities, geometry checks. |
+| `ign_v6_sizing.ipynb` | The whole sizing in one notebook: E2 ignition power, coupled operating point, feed envelope, trim sets, sensitivities, geometry checks, and a chamber side cut and injector-face spray layout (swirl cone, N₂O streams, meeting point, plugs, wall hit) with optional sliders. |
 | `swirl_element.py` | Ethanol swirl element (Abramovich / Bazarov): dp, cone, film, nozzle tolerance. |
 
 ```bash
-pip install numpy scipy pandas matplotlib cantera CoolProp jupyter
+pip install numpy scipy pandas matplotlib cantera CoolProp jupyter ipywidgets
 jupyter notebook ign_v6_sizing.ipynb   # change the Inputs cell, run all
 python swirl_element.py
 ```
