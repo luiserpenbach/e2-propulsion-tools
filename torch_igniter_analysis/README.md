@@ -10,6 +10,7 @@ N₂O / ethanol torch igniter: chamber sizing with CEA, Bartz wall heat flux, en
 | `igniter_model.py` | Calculations used by the app, built on the two scripts' functions |
 | `igniter_config.py` | Loads a case (YAML file or dict) and derives the chamber geometry |
 | `configs/*.yaml` | Cases: `igniter_example.yaml`, `igniter_thermal_legacy.yaml` (earlier 50 g/s point) |
+| `ign_v6/` | IGN-V6 swirl torch igniter sizing: notebook (operating point, envelope, trim sets, E2 ignition power) and swirl element script. See [ign_v6/README.md](ign_v6/README.md). |
 | `test_log.csv` | Test points saved from the app (created on first save; commit it) |
 
 ## App
