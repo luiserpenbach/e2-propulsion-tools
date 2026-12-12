@@ -461,7 +461,7 @@ def spray_layout(p=P):
     hdim(ax, 0, zp, 13.8, f"{zp:.0f}", ext=R)
     hdim(ax, 0, s["z_focus"], -14.6, f"N2O focus {s['z_focus']:.1f}", ext=0)
     hdim(ax, 0, s["z_wall"], 15.9, f"sheet at the wall {s['z_wall']:.1f}", ext=R)
-    note(ax, (s["z_meet"], s["r_meet"]), (12.5, 6.3), "1  N2O stream crosses the ethanol sheet.\n   It carries about 5.6 times the sheet's momentum,\n   so it tears the sheet and carries ethanol inward.", fs=8)
+    note(ax, (s["z_meet"], s["r_meet"]), (12.5, 6.3), "1  N2O stream crosses the ethanol sheet.\n   It carries about 3.7 times the sheet's momentum,\n   so it tears the sheet and carries ethanol inward.", fs=8)
     note(ax, (s["z_focus"], 0), (13.5, 1.6), "2  The four streams meet on the axis\n   and mix into one core flow.", fs=8)
     note(ax, (s["z_wall"], -R), (13.5, -6.2), "3  Ethanol between the streams reaches\n   the wall and cools it as a film.", fs=8, color=ETH)
     note(ax, (3.6, -7.4), (13.5, -3.0), "4  The corner eddy brings N2O vapour and ethanol\n   mist to the plugs, upstream of the wet wall.", fs=8, color="#b35c00")
@@ -474,7 +474,7 @@ def spray_layout(p=P):
 
 # --------------------------------------------------------------------------- 7 pressure ladder
 def pressure_ladder(vals=None):
-    v = vals or dict(feed=95.0, ring_ox=24.9, ring_fu=25.1, pc=20.2, mo=27.7, me=8.6, x=0.19)
+    v = vals or dict(feed=95.0, ring_ox=24.3, ring_fu=27.0, pc=19.9, mo=26.8, me=10.4, x=0.19)
     fig, ax = plt.subplots(figsize=(11, 5.4))
     xs = [0, 1, 2, 3, 4]
     labels = ["feed line\n(valve open)", "after the\nmetering orifice", "injector ring", "chamber", "E2 port exit"]
@@ -486,7 +486,7 @@ def pressure_ladder(vals=None):
     ax.set_xlim(0, 4.9); ax.set_ylim(0, 105); ax.set_ylabel("pressure [bar]")
     ax.annotate(f"metering orifice takes about {v['feed'] - v['ring_ox']:.0f} bar:\nit sets the flow", (1, 60), (1.25, 72), fontsize=8.5,
                 arrowprops=dict(arrowstyle="-|>", lw=0.7))
-    ax.annotate(f"injector takes about 5 bar:\nit only atomises\n(N2O is {v['x'] * 100:.0f} % vapour by mass here)", (3, 22.5), (2.2, 45), fontsize=8.5,
+    ax.annotate(f"injector takes about 4 to 7 bar:\nit only atomises\n(N2O is {v['x'] * 100:.0f} % vapour by mass here)", (3, 22.5), (2.2, 45), fontsize=8.5,
                 arrowprops=dict(arrowstyle="-|>", lw=0.7))
     ax.annotate("throat Ø5.4", (4, 10), (4.1, 30), fontsize=8.5, arrowprops=dict(arrowstyle="-|>", lw=0.7))
     ax.text(0.08, v["feed"] + 2, f"{v['feed']:.0f} bar", fontsize=8.5); ax.text(1.08, v["ring_fu"] + 2, f"{v['ring_ox']:.1f} / {v['ring_fu']:.1f} bar", fontsize=8.5)

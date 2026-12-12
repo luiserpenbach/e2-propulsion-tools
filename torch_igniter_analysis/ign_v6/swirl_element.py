@@ -46,7 +46,7 @@ NOZZLE_D = 1.2e-3      # nozzle diameter
 INLET_ARM = 3.3e-3     # inlet arm radius
 INLET_D = 1.2e-3       # inlet diameter
 N_INLETS = 2
-FLOW = 8.6e-3          # nominal ethanol flow [kg/s]
+FLOW = 10.4e-3         # nominal ethanol flow [kg/s]
 
 
 def swirl(m, Rn, Rin, rin, n=2):
