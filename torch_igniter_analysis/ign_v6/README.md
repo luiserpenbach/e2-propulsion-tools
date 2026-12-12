@@ -15,22 +15,22 @@ python swirl_element.py
 
 The notebook writes `../results/ign_v6_results.csv` (not in git).
 
-## Design point (Ø7-port E2 heads, 2026-12-09)
+## Design point (Ø7-port E2 heads, 2026-12-12)
 
 | | |
 |---|---|
-| Metering orifices N₂O / ethanol | Ø0.71 / Ø0.40 |
+| Metering orifices N₂O / ethanol | Ø0.70 / Ø0.40 (0.1 mm steps, both Cd 0.8) |
 | N₂O holes | 4 × Ø1.0 |
 | Swirl nozzle | Ø1.2 |
 | Throat | Ø5.4 |
 | Chamber | Ø20 × 60 |
-| At 95 bar, 15 °C feed | 20.3 bar, 36.3 g/s, O/F 3.22 |
+| At 95 bar, 15 °C feed | 19.9 bar, 37.2 g/s, O/F 2.57 (accepted 2026-12-12) |
 
 ## Model
 
 - N₂O metering orifice: Dyer (SPI / HEM blend), Cd 0.8 (range 0.7–0.97 is the largest uncertainty).
 - N₂O holes: HEM, Cd 0.7.
-- Ethanol: incompressible metering orifice (Cd 0.65) in series with the swirl nozzle (dp ∝ flow² / nozzle area², 5 bar at 4 g/s for Ø0.8).
+- Ethanol: incompressible metering orifice (Cd 0.8, same orifice type as N₂O) in series with the swirl nozzle (dp ∝ flow² / nozzle area², 5 bar at 4 g/s for Ø0.8).
 - Combustion: Cantera equilibrium with NASA species (`nasa_gas.yaml`), liquid N₂O and ethanol enthalpies, c* efficiency 0.85.
 - Torch power: sensible = equilibrium products cooled frozen to 298 K; chemical = LHV of leftover H₂ / CO / CH₄.
 - E2 ignition estimate: energy to bring E2 propellant (O/F 4) to 1000 K; not a validated threshold.
