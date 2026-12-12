@@ -35,3 +35,7 @@ The notebook writes `../results/ign_v6_results.csv` (not in git).
 - Torch power: sensible = equilibrium products cooled frozen to 298 K; chemical = LHV of leftover H₂ / CO / CH₄.
 - E2 ignition estimate: energy to bring E2 propellant (O/F 4) to 1000 K; not a validated threshold.
 - Thermal check is a semi-infinite CuCrZr wall for comparing configurations only.
+
+## Reference drawings
+
+`python ign_v6_drawings.py drawings` writes seven dimensioned reference drawings (PNG and SVG) from the parameter block at the top of the script: general arrangement, injector head detail, injector face and flange, swirl element, throat disc, spray layout and pressure ladder. The PNGs are in `drawings/`. They are a reference for building the NX model, which stays the master geometry.
