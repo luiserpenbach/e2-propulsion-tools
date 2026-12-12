@@ -3,8 +3,8 @@ Bazarov's inlet friction correction.
 
     python swirl_element.py
 
-Prints the low-flow element (Ø0.8 nozzle) and the main element (Ø1.2 nozzle,
-scaled 1.5x) and a nozzle tolerance sweep for the main element.
+Prints the element (Ø1.2 nozzle) at nominal flow and a printed-nozzle
+tolerance sweep.
 Teardrop inlets add about 7 % inlet area, which lowers dp by about 7 % (not modelled).
 """
 import numpy as np
@@ -41,8 +41,7 @@ def show(label, r):
 
 
 if __name__ == '__main__':
-    show('low-flow, 4.8 g/s', swirl(4.8e-3, 0.4e-3, 2.2e-3, 0.4e-3))
-    show('main, 8.6 g/s', swirl(8.6e-3, 0.6e-3, 3.3e-3, 0.6e-3))
-    print('\nMain element, printed nozzle tolerance (inlets unchanged):')
+    show('nominal, 8.6 g/s', swirl(8.6e-3, 0.6e-3, 3.3e-3, 0.6e-3))
+    print('\nPrinted nozzle tolerance (inlets unchanged):')
     for d in (1.10, 1.15, 1.20, 1.25, 1.30, 1.50):
         show(f'nozzle Ø{d:.2f}', swirl(8.6e-3, d / 2 * 1e-3, 3.3e-3, 0.6e-3))

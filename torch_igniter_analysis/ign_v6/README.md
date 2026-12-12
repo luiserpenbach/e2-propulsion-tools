@@ -15,16 +15,16 @@ python swirl_element.py
 
 The notebook writes `../results/ign_v6_results.csv` (not in git).
 
-## Configurations (2026-12-09)
+## Design point (Ø7-port E2 heads, 2026-12-09)
 
-| | Main (new E2 heads, Ø7 port) | Low-flow (old E2 heads, Ø5 port) |
-|---|---|---|
-| Metering orifices N₂O / ethanol | Ø0.71 / Ø0.40 | Ø0.50 / Ø0.30 |
-| N₂O holes | 4 × Ø1.0 | 2 × Ø1.0 |
-| Swirl nozzle | Ø1.2 | Ø0.8 |
-| Throat | Ø5.4 | Ø3.9 |
-| Chamber | Ø20 × 60 | Ø16 × 45 |
-| At 95 bar, 15 °C feed | 20.3 bar, 36.3 g/s, O/F 3.22 | 19.3 bar, 18.4 g/s, O/F 2.86 |
+| | |
+|---|---|
+| Metering orifices N₂O / ethanol | Ø0.71 / Ø0.40 |
+| N₂O holes | 4 × Ø1.0 |
+| Swirl nozzle | Ø1.2 |
+| Throat | Ø5.4 |
+| Chamber | Ø20 × 60 |
+| At 95 bar, 15 °C feed | 20.3 bar, 36.3 g/s, O/F 3.22 |
 
 ## Model
 
