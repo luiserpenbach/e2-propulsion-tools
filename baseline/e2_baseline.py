@@ -23,7 +23,7 @@ import yaml
 
 BASELINE_DIR = Path(__file__).resolve().parent
 DEFAULT = BASELINE_DIR / "h2_baseline.yaml"
-REGENERATE = "cd h2cea && python run_engine_table.py"
+REGENERATE = "python -m h2cea.engine_table"   # h2cea: https://github.com/luiserpenbach/h2cea
 
 
 def load(path=None) -> dict:
@@ -67,13 +67,13 @@ def engine_table(bl: dict) -> dict:
     path = table_path(bl)
     if not path.exists():
         env = "" if Path(bl["_path"]) == DEFAULT else f"E2_BASELINE={bl['_path']} "
-        raise SystemExit(f"{path} is missing. Generate it with:  cd h2cea && {env}python run_engine_table.py")
+        raise SystemExit(f"{path} is missing. Generate it with:  {env}{REGENERATE}")
     table = yaml.safe_load(path.read_text(encoding="utf-8"))
     if table.get("inputs") != table_inputs(bl):
         env = "" if Path(bl["_path"]) == DEFAULT else f"E2_BASELINE={bl['_path']} "
         raise SystemExit(f"{path.name} does not match {Path(bl['_path']).name} "
                          f"(the engine, propellant or tank pressure inputs changed). "
-                         f"Regenerate it with:  cd h2cea && {env}python run_engine_table.py")
+                         f"Regenerate it with:  {env}{REGENERATE}")
     return table
 
 

@@ -4,7 +4,8 @@
 # The single source for every value that more than one tool uses. Change a
 # value here, not in the tool configs.
 #
-#   h2cea            reads it through h2cea/h2cea/config.py
+#   h2cea            reads it through h2cea/config.py (separate repo,
+#                    github.com/luiserpenbach/h2cea)
 #   mission_analysis reads it through `baseline:` in h2_mission_inputs.yaml
 #   tank / injector  only configs that opt in with a `baseline:` key; all other
 #                    configs are independent of this file
@@ -17,7 +18,7 @@
 # `propellants`, `engine` or `feed.tank_pressure_bar`, regenerate it and commit
 # both files together:
 #
-#     cd h2cea && python run_engine_table.py
+#     python -m h2cea.engine_table      (from the repository root)
 #
 # Units are part of every key name. "est." marks estimates to be replaced by
 # test data.

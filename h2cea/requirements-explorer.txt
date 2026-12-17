@@ -1,8 +1,0 @@
-# What the E2 Test Explorer needs at runtime (the container installs these).
-rocketcea
-CoolProp
-numpy
-scipy
-pyyaml
-pandas
-matplotlib

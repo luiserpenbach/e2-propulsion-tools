@@ -17,7 +17,7 @@ Documentation: Notion, 02 Engineering / Systems Engineering / Mission Analysis.
 The engine comes from the shared baseline: `baseline/h2_baseline.yaml` (rated thrust,
 throttle floor, fuel flow, propellant temperature window, residuals) and
 `baseline/h2_baseline_engine_table.yaml` (O/F, chamber pressure, flows and Isp per throttle point,
-computed by `h2cea/run_engine_table.py`). The N2O loading temperature is the warm end
+computed by `python -m h2cea.engine_table`, see [h2cea](https://github.com/luiserpenbach/h2cea)). The N2O loading temperature is the warm end
 of the baseline window.
 
 The Notion figure script (`plot_profiles_svg.py`) is not in this repository.
@@ -25,7 +25,7 @@ The Notion figure script (`plot_profiles_svg.py`) is not in this repository.
 ## Data flow
 
 ```
-baseline/h2_baseline.yaml ──> h2cea/run_engine_table.py ──> baseline/h2_baseline_engine_table.yaml
+baseline/h2_baseline.yaml ──> h2cea.engine_table ─────────> baseline/h2_baseline_engine_table.yaml
           │                                                          │
           └───────────────> mission_sizing.py <── h2_mission_inputs.yaml
                                    │
@@ -46,7 +46,7 @@ python mission_sizing.py --set missions.hop.apex_m=12 --set vehicle.dry_mass_kg=
 ```
 
 `--set` changes mission inputs only. Engine changes go into `baseline/h2_baseline.yaml`,
-followed by `cd h2cea && python run_engine_table.py`; the tool stops with a message if
+followed by `python -m h2cea.engine_table` from the repository root; the tool stops with a message if
 the engine table no longer matches the baseline.
 `--max-apex` always reports the highest hop with the present tanks, also together with
 `--size-tanks`.
