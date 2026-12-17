@@ -5,17 +5,67 @@ One function, `point()`, returns everything a thrust chamber analysis needs at o
 directly: the base class works in psia/degR/ft/s, and several return values (the
 `mode` string of estimate_Ambient_Isp, for example) stay in psia even in the
 unit-aware class.
+
+Importing this module gives the process its own RocketCEA working folder (see
+_private_data_dir), so several processes can run CEA at the same time.
 """
+import itertools
+import os
 from dataclasses import dataclass, asdict
 from functools import lru_cache
+from pathlib import Path
 
 import rocketcea
+import rocketcea.cea_obj as _base
 from rocketcea.cea_obj_w_units import CEA_Obj
 
 from .config import G0, P_AMB
 from .propellants import n2o_card, ethanol_card
 
 R_UNIV = 8314.462618  # J/(kmol K)
+
+
+def _try_lock(fh):
+    """Lock an open file without waiting; False if another process holds it."""
+    try:
+        if os.name == "nt":
+            import msvcrt
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except OSError:
+        return False
+
+
+def _private_data_dir(root):
+    """First free folder root/h2cea_<n>, locked by this process: (folder, lock file).
+
+    RocketCEA passes every case through f.inp and temp.dat in one folder per user. Two
+    processes there overwrite each other's files, and the Fortran runtime then ends the
+    whole process ("I/O past end of record", no Python exception). The system releases
+    the lock when the process ends, however it ends, so folders are reused and do not
+    pile up. They sit inside RocketCEA's own folder because that path has no spaces,
+    which the Fortran code needs.
+    """
+    for n in itertools.count():
+        d = Path(root) / f"h2cea_{n}"
+        d.mkdir(parents=True, exist_ok=True)
+        fh = open(d / "lock", "a+b")
+        if _try_lock(fh):
+            for f in d.iterdir():       # RocketCEA copies missing files again; an earlier copy may be incomplete
+                if f.name != "lock":
+                    f.unlink()
+            return d, fh
+        fh.close()
+
+
+# Before any CEA object exists: each object keeps the folder it was created with.
+# _DATA_LOCK stays open for the life of the process; closing it frees the folder.
+_DATA_DIR, _DATA_LOCK = _private_data_dir(os.path.join(_base.USER_HOME_DIR, "RocketCEA"))
+_base.ROCKETCEA_DATA_DIR = str(_DATA_DIR)
 
 
 _OBJ = {}
@@ -28,10 +78,9 @@ def cea_obj(ox, fuel, fac_CR=None):
     added, which invalidates older objects (KeyError in get_Cstar). Re-create the
     object if its entry has gone.
     """
-    import rocketcea.cea_obj as base
     key = (ox, fuel, fac_CR)
     o = _OBJ.get(key)
-    if o is not None and o.cea_obj.desc in base._CacheObjDict:
+    if o is not None and o.cea_obj.desc in _base._CacheObjDict:
         return o
     o = _make(ox, fuel, fac_CR)
     _OBJ[key] = o

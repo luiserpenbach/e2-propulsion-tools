@@ -10,7 +10,8 @@ the Bartz fit, the throttle line, the CEA map) run in worker processes, so the p
 shows the results at once and fills those parts in when they arrive.
 
 RocketCEA is Fortran with global state: every CEA call in this process is made under
-one lock, and the workers are separate processes with their own copy.
+one lock, and the workers are separate processes with their own copy and their own
+RocketCEA working folder (cea_si.py).
 """
 from __future__ import annotations
 
