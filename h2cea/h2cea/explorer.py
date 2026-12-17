@@ -16,9 +16,12 @@ RocketCEA working folder (cea_si.py).
 from __future__ import annotations
 
 import argparse
+import base64
+import hmac
 import json
 import math
 import multiprocessing as mp
+import os
 import re
 import threading
 import time
@@ -390,8 +393,39 @@ POST = {"/api/analyse": api_analyse, "/api/jacket": api_jacket, "/api/line": api
         "/api/save": api_save, "/api/delete": api_delete}
 
 
+def password():
+    """Shared team password from APP_PASSWORD; empty means no password (local use)."""
+    return os.environ.get("APP_PASSWORD", "")
+
+
+def authorised(header, pw):
+    """True if the Authorization header carries the password (any user name), HTTP Basic."""
+    if not pw:
+        return True
+    if not header or not header.startswith("Basic "):
+        return False
+    try:
+        _, _, given = base64.b64decode(header[6:]).decode("utf-8").partition(":")
+    except (ValueError, UnicodeDecodeError):
+        return False
+    return hmac.compare_digest(given.encode(), pw.encode())
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+
+    def _gate(self):
+        """Ask for the team password when APP_PASSWORD is set; False if the request was refused."""
+        if authorised(self.headers.get("Authorization"), password()):
+            return True
+        body = b'{"error": "password required"}'
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="E2 Test Explorer", charset="UTF-8"')
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+        return False
 
     def log_message(self, *a):
         pass
@@ -412,6 +446,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
+        if u.path == "/healthz":                      # for the host's health check, no password
+            return self._send(200, b'{"ok": true}')
+        if not self._gate():
+            return
         if u.path in ("/", "/index.html"):
             return self._send(200, PAGE.read_bytes(), "text/html")
         if u.path in GET:
@@ -419,6 +457,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, b'{"error": "not found"}')
 
     def do_POST(self):
+        if not self._gate():
+            return
         u = urlparse(self.path)
         if u.path not in POST:
             return self._send(404, b'{"error": "not found"}')
@@ -453,8 +493,9 @@ def make_server(host="127.0.0.1", port=8600):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="E2 Test Explorer: hot-fire test points against the h2cea models.")
-    ap.add_argument("--port", type=int, default=8600)
-    ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to reach it from other machines on the network")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8600)))
+    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"),
+                    help="0.0.0.0 to reach it from other machines on the network (then set APP_PASSWORD)")
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args(argv)
     start_workers()
