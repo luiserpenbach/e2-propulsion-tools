@@ -1,0 +1,7 @@
+**/__pycache__
+**/.pytest_cache
+**/results
+**/out
+**/*.ipynb
+.git
+h2cea/hopper_test_lab.yaml

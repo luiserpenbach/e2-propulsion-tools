@@ -25,6 +25,7 @@ gauge (`pressures_gauge`), in which case the ambient pressure is added.
 from __future__ import annotations
 
 import datetime as dt
+import os
 import math
 import re
 from dataclasses import dataclass
@@ -601,9 +602,10 @@ def demo_tests(n=6, seed=7):
 
 
 # ----------------------------------------------------------------------------------------
-# Storage: one YAML file per test in hotfire_tests/
+# Storage: one YAML file per test in hotfire_tests/ (or the folder named by the
+# environment variable H2CEA_TEST_DIR, e.g. a mounted volume on a hosted deployment)
 # ----------------------------------------------------------------------------------------
-TEST_DIR = Path(__file__).resolve().parents[1] / "hotfire_tests"
+TEST_DIR = Path(os.environ.get("H2CEA_TEST_DIR") or Path(__file__).resolve().parents[1] / "hotfire_tests")
 
 
 def _safe_name(test_id):

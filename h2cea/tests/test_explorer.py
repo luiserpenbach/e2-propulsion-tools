@@ -104,3 +104,15 @@ def test_http_round_trip(store):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_password_gate():
+    import base64
+    hdr = lambda s: "Basic " + base64.b64encode(s.encode()).decode()
+    assert X.authorised(None, "")                     # no APP_PASSWORD: open (local use)
+    assert X.authorised(hdr("any:pw"), "pw")
+    assert X.authorised(hdr(":pw"), "pw")
+    assert not X.authorised(hdr("any:wrong"), "pw")
+    assert not X.authorised(None, "pw")
+    assert not X.authorised("Basic !!!", "pw")
+    assert not X.authorised("Bearer pw", "pw")

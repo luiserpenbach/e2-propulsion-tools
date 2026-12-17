@@ -88,6 +88,37 @@ then reported as not in the test. Typing the values by hand works as before.
 hopper-test-lab. The CEA map (`hotfire.cea_map`, ideal values on a pc × O/F grid) remains
 for a derived channel there that wants the same η c\* by bilinear interpolation.
 
+### Hosted (Fly.io)
+
+The explorer also runs as a container on Fly.io, so the team opens it in the browser
+without installing anything. It is a long-running server with worker processes, RocketCEA
+(compiled Fortran that writes its case files to disk) and saved files, so it does not fit
+serverless hosts such as Vercel. Files: `Dockerfile`, `fly.toml`,
+`requirements-explorer.txt` (here) and `.github/workflows/deploy-test-explorer.yml`.
+
+- **Password.** With the environment variable `APP_PASSWORD` set, every page and API call
+  asks for it (HTTP Basic: the browser prompts once, any user name). Unset, the explorer is
+  open, as for local use. `/healthz` is always open for the host's health check.
+- **Saved tests** go to `H2CEA_TEST_DIR` (on Fly: the volume `e2_tests` at `/data`),
+  not to `hotfire_tests/` in the image; they survive deploys.
+- **hopper-test-lab pull:** set `HTL_URL` and `HTL_PASSWORD` as secrets.
+- The machine sleeps when unused and wakes on the first request (a few seconds, then
+  the model warms up in the background).
+
+First deployment, from the repository root (needs [flyctl](https://fly.io/docs/flyctl/install/) and a Fly account):
+
+    fly apps create e2-test-explorer
+    fly volumes create e2_tests --app e2-test-explorer --region fra --size 1
+    fly secrets set --app e2-test-explorer APP_PASSWORD='…' HTL_URL='https://…' HTL_PASSWORD='…'
+    fly deploy --config h2cea/fly.toml --dockerfile h2cea/Dockerfile
+
+Then https://e2-test-explorer.fly.dev. Later deployments run from GitHub on every push to
+`main` that touches h2cea or the baseline, once the repository secret `FLY_API_TOKEN` is
+set (`fly tokens create deploy -a e2-test-explorer`). Local container check:
+
+    docker build -f h2cea/Dockerfile -t e2-test-explorer .
+    docker run -p 8600:8600 -e APP_PASSWORD=pw -v e2tests:/data e2-test-explorer
+
 ## thrust_chamber_design.ipynb (design notebook)
 
 Takes a thrust chamber from the requirement to a checked first design in one pass, with
