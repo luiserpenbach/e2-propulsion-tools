@@ -12,7 +12,7 @@ COPY h2cea/requirements-explorer.txt /tmp/
 RUN /venv/bin/pip install --no-cache-dir -r /tmp/requirements-explorer.txt
 
 FROM ubuntu:24.04
-RUN apt-get update && apt-get install -y --no-install-recommends python3 libgfortran5 \
+RUN apt-get update && apt-get install -y --no-install-recommends python3 libgfortran5 ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /venv /venv
 # RocketCEA writes its case files into its own package folder (cea_si.py)
