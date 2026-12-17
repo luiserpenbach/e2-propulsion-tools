@@ -24,7 +24,7 @@ Files
   h2_mission_inputs.yaml    mission inputs (vehicle, tanks, pressurization,
                             allowances, missions) and the path of the baseline
   baseline/h2_baseline.yaml engine, propellant temperatures, residuals
-  baseline/h2_baseline_engine_table.yaml  throttle table (h2cea/run_engine_table.py)
+  baseline/h2_baseline_engine_table.yaml  throttle table (python -m h2cea.engine_table)
   mission_results.yaml      results and the hand-over to the tank sizing
 
 Usage

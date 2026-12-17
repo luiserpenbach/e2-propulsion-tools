@@ -12,7 +12,7 @@ The agreed H2 lander / E2 flight engine numbers that more than one tool uses: en
 
 | Tool | Uses the baseline | Independent analysis |
 |------|-------------------|----------------------|
-| `h2cea` | always, through `h2cea/h2cea/config.py` | run with a private copy (`E2_BASELINE`, below), or call the library functions with your own arguments, e.g. `size_throat(F=..., pc=...)` |
+| [`h2cea`](https://github.com/luiserpenbach/h2cea) (separate repo) | always, through its `h2cea/config.py`; it finds this folder by searching upward from the working folder, or through `E2_BASELINE` | run with a private copy (`E2_BASELINE`, below), or call the library functions with your own arguments, e.g. `size_throat(F=..., pc=...)` |
 | `mission_analysis` | through `baseline:` in `h2_mission_inputs.yaml`: engine table, residuals, loading temperature, present tank count and volume | point `baseline:` at a private copy, `--set baseline=<file>`, or `--set propellant_tanks.oxidizer.volume_each_L=...` |
 | `tank_press_analysis` | only configs with a `baseline:` key (the H2 config); present tank hardware only with `tanks.present_hardware: true` | any config without the key, e.g. `n2o_press.yaml` (H-1B) |
 | `feed_system_analysis` | configs with a `baseline:` key (the H2 V1.2 config): rated N2O and fuel flow from the engine table, tank pressure as regulator set point, ambient pressure | any config without the key |
@@ -33,10 +33,10 @@ A value that the config still sets itself wins, and the tool prints a `NOTE` wit
 ## Changing the shared baseline
 
 1. Edit `h2_baseline.yaml`, raise `meta.revision` and update `meta.date`.
-2. If you changed `propellants`, `engine` or `feed.tank_pressure_bar`, regenerate the table:
+2. If you changed `propellants`, `engine` or `feed.tank_pressure_bar`, regenerate the table with [h2cea](https://github.com/luiserpenbach/h2cea) installed, from the repository root:
 
    ```bash
-   cd h2cea && python run_engine_table.py
+   python -m h2cea.engine_table
    ```
 
    Tools that use the baseline stop with a message if the table does not match it.
@@ -50,12 +50,11 @@ Do not edit the shared file for a trade study. Copy it instead:
 
 ```bash
 cp baseline/h2_baseline.yaml baseline/study_pc30.yaml     # edit the copy
-cd h2cea
-E2_BASELINE=../baseline/study_pc30.yaml python run_engine_table.py   # -> baseline/study_pc30_engine_table.yaml
-E2_BASELINE=../baseline/study_pc30.yaml python run_regen.py
+E2_BASELINE=baseline/study_pc30.yaml python -m h2cea.engine_table   # -> baseline/study_pc30_engine_table.yaml
+cd ../h2cea && E2_BASELINE=../e2-propulsion-tools/baseline/study_pc30.yaml python run_regen.py   # regen runs from an h2cea checkout
 ```
 
-On Windows PowerShell: `$env:E2_BASELINE="..\baseline\study_pc30.yaml"; python run_engine_table.py`.
+On Windows PowerShell: `$env:E2_BASELINE="baseline\study_pc30.yaml"; python -m h2cea.engine_table`.
 
 Every baseline file has its own table (`<name>_engine_table.yaml`), so a study cannot overwrite the shared H2 table. Mission, tank and injector configs use a study baseline through their `baseline:` key (mission tool: `--set baseline=../baseline/study_pc30.yaml`). Commit a study baseline only if it is meant to be shared.
 
