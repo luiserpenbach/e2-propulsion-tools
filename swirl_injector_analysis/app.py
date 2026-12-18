@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LOG_FILE = os.path.join(HERE, "test_log.csv")
 BAR, MM = L.BAR, L.MM
 
-st.set_page_config(page_title="LCSC sizing", layout="wide")
+st.set_page_config(page_title="LCSC sizing", page_icon=os.path.join(HERE, "hopper-icon.png"), layout="wide")
 st.markdown("<style>.block-container{padding-top:2rem;max-width:1300px}</style>", unsafe_allow_html=True)
 
 
